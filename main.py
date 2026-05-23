@@ -8,22 +8,22 @@ def limpar_console():
 
 def exibir_cabecalho(titulo):
     print()
-    print("┌" + "─" * 53 + "┐")
-    print("│" + f"  {titulo:^49}" + "  │")
-    print("└" + "─" * 53 + "┘")
+    print("+" + "-" * 53 + "+")
+    print("|" + f"  {titulo:^49}" + "  |")
+    print("+" + "-" * 53 + "+")
 
 
 def menu_principal():
     exibir_cabecalho("SISTEMA DE ESTACIONAMENTO")
-    print("  ┌──────┬───────────────────────────────────────┐")
-    print("  │   1  │ Cadastrar automovel                   │")
-    print("  │   2  │ Registrar entrada                     │")
-    print("  │   3  │ Registrar saida                       │")
-    print("  │   4  │ Automoveis estacionados               │")
-    print("  │   5  │ Historico de registros                │")
-    print("  │   6  │ Consultar boxes                       │")
-    print("  │   0  │ Encerrar                              │")
-    print("  └──────┴───────────────────────────────────────┘")
+    print("  +------+---------------------------------------+")
+    print("  |   1  | Cadastrar automovel                   |")
+    print("  |   2  | Registrar entrada                     |")
+    print("  |   3  | Registrar saida                       |")
+    print("  |   4  | Automoveis estacionados               |")
+    print("  |   5  | Historico de registros                |")
+    print("  |   6  | Consultar boxes                       |")
+    print("  |   0  | Encerrar                              |")
+    print("  +------+---------------------------------------+")
     return input("\n  Opcao: ").strip()
 
 
@@ -112,7 +112,7 @@ def opcao_estacionados(ctrl):
         f"  {'Placa':<10} {'Descricao':<18} {'Cor':<10} "
         f"{'Categoria':<13} {'Box':<5} {'Entrada'}"
     )
-    print("  " + "─" * 78)
+    print("  " + "-" * 78)
     for item in lista:
         print(
             f"  {item['placa']:<10} {item['descricao']:<18} "
@@ -133,7 +133,7 @@ def opcao_historico(ctrl):
         f"  {'Placa':<10} {'Descricao':<18} {'Categoria':<13} "
         f"{'Box':<5} {'Entrada':<20} {'Saida':<20} {'Valor'}"
     )
-    print("  " + "─" * 105)
+    print("  " + "-" * 105)
     for item in lista:
         s = item["saida"] if item["saida"] else "Estacionado"
         v = f"R$ {item['total_pago']:.2f}" if item["total_pago"] else "-"
@@ -149,7 +149,7 @@ def opcao_boxes(ctrl):
     boxes = ctrl.consultar_boxes()
 
     print(f"  {'Numero':<10} {'Situacao'}")
-    print("  " + "─" * 22)
+    print("  " + "-" * 22)
     for b in boxes:
         s = "OCUPADO" if b["status"] else "LIVRE"
         print(f"  {b['numero']:<10} {s}")
